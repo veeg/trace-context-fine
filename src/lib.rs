@@ -57,6 +57,8 @@
 //! [W3C Trace Context]: https://www.w3.org/TR/trace-context/
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![warn(missing_docs)]
+// The docs link to items that the `rand` feature adds. Builds with `rand` check these links.
+#![cfg_attr(not(feature = "rand"), allow(rustdoc::broken_intra_doc_links))]
 
 /// The examples in `README.md`, run as doctests.
 #[cfg(all(doctest, feature = "rand"))]
