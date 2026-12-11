@@ -1,0 +1,86 @@
+---
+source: tests/lib/errors.rs
+---
+## uppercase key
+invalid tracestate at byte 7: `key` has 'C', expected a lowercase letter
+invalid tracestate at byte 7: `key` has 'C', expected a lowercase letter
+  rojo=1,Congo=2
+         ^
+
+## missing equals
+invalid tracestate at byte 13: list-member has no '=' after the key
+invalid tracestate at byte 13: list-member has no '=' after the key
+  rojo=1, congo ,lime=3
+               ^
+
+## space in key
+invalid tracestate at byte 10: `key` has ' ', expected a lowercase letter, a digit, '_', '-', '*' or '/'
+invalid tracestate at byte 10: `key` has ' ', expected a lowercase letter, a digit, '_', '-', '*' or '/'
+  rojo=1,con go=2
+            ^
+
+## empty value
+invalid tracestate at byte 5: `value` is empty
+invalid tracestate at byte 5: `value` is empty
+  rojo=
+       ^
+
+## equals in value
+invalid tracestate at byte 6: `value` has '=', expected a printable ASCII character other than ',' and '='
+invalid tracestate at byte 6: `value` has '=', expected a printable ASCII character other than ',' and '='
+  rojo=a=b
+        ^
+
+## newline in value
+invalid tracestate at byte 33: `value` has '\n', expected a printable ASCII character other than ',' and '='
+invalid tracestate at byte 33: `value` has '\n', expected a printable ASCII character other than ',' and '='
+  ...ojo=00f067aa0ba902b7,congo=t61rc\nWkgMzE
+                                     ^
+
+## empty system-id
+invalid tracestate at byte 7: `system-id` is empty
+invalid tracestate at byte 7: `system-id` is empty
+  tenant@=1
+         ^
+
+## system-id starts with a digit
+invalid tracestate at byte 7: `system-id` has '9', expected a lowercase letter
+invalid tracestate at byte 7: `system-id` has '9', expected a lowercase letter
+  tenant@9sys=1
+         ^
+
+## system-id too long
+invalid tracestate at byte 7: `system-id` is 16 bytes long, the maximum is 14
+invalid tracestate at byte 7: `system-id` is 16 bytes long, the maximum is 14
+  tenant@abcdefghijklmnop=1
+         ^
+
+## value too long
+invalid tracestate at byte 13: `value` is 300 bytes long, the maximum is 256
+invalid tracestate at byte 13: `value` is 300 bytes long, the maximum is 256
+  rojo=1,congo=vvvvvvvvvvvvvvvvvvvvvvvvvvv...
+               ^
+
+## duplicate key
+invalid tracestate at byte 15: key "rojo" occurs in more than one list-member
+invalid tracestate at byte 15: key "rojo" occurs in more than one list-member
+  rojo=1,congo=2,rojo=3
+                 ^
+
+## too many list-members
+invalid tracestate at byte 182: more than 32 list-members
+invalid tracestate at byte 182: more than 32 list-members
+  ...26=v,k27=v,k28=v,k29=v,k30=v,k31=v,k32=v
+                                        ^
+
+## non-ASCII value
+invalid tracestate at byte 8: `value` has 'é', expected a printable ASCII character other than ',' and '='
+invalid tracestate at byte 8: `value` has 'é', expected a printable ASCII character other than ',' and '='
+  rojo=caf\u{e9}
+          ^
+
+## bidi override
+invalid tracestate at byte 5: `value` has '\u{202e}', expected a printable ASCII character other than ',' and '='
+invalid tracestate at byte 5: `value` has '\u{202e}', expected a printable ASCII character other than ',' and '='
+  rojo=\u{202e}evil
+       ^

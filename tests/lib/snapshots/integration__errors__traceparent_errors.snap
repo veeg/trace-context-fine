@@ -1,0 +1,90 @@
+---
+source: tests/lib/errors.rs
+---
+## empty
+invalid traceparent: the value is empty
+invalid traceparent: the value is empty
+
+## garbage
+invalid traceparent at byte 1: `version` has 's', expected a lowercase hex digit
+invalid traceparent at byte 1: `version` has 's', expected a lowercase hex digit
+  askljdhasdasd
+   ^
+
+## too short
+invalid traceparent at byte 54: expected exactly 55 bytes, found 54
+invalid traceparent at byte 54: expected exactly 55 bytes, found 54
+  ...34da6a3ce929d0e0e4736-00f067aa0ba902b7-0
+                                             ^
+
+## too long for version 00
+invalid traceparent at byte 55: expected exactly 55 bytes, found 61
+invalid traceparent at byte 55: expected exactly 55 bytes, found 61
+  ...ce929d0e0e4736-00f067aa0ba902b7-01-extra
+                                       ^
+
+## future version without dash after flags
+invalid traceparent at byte 55: expected '-' after `trace-flags`, found 'x'
+invalid traceparent at byte 55: expected '-' after `trace-flags`, found 'x'
+  ...067aa0ba902b7-01xxxxxxxxxxxxxxxxxxxxxxxx...
+                     ^
+
+## forbidden version
+invalid traceparent at byte 0: version `ff` is forbidden
+invalid traceparent at byte 0: version `ff` is forbidden
+  ff-4bf92f3577b34da6a3ce929d0e0e4736-00f0...
+  ^
+
+## uppercase trace-id
+invalid traceparent at byte 4: `trace-id` has 'B', expected a lowercase hex digit
+invalid traceparent at byte 4: `trace-id` has 'B', expected a lowercase hex digit
+  00-4BF92F3577B34DA6A3CE929D0E0E4736-00f0...
+      ^
+
+## non-hex parent-id
+invalid traceparent at byte 38: `parent-id` has 'v', expected a lowercase hex digit
+invalid traceparent at byte 38: `parent-id` has 'v', expected a lowercase hex digit
+  ...4da6a3ce929d0e0e4736-9bvxzy4l00000000-01
+                            ^
+
+## all-zero trace-id
+invalid traceparent at byte 3: `trace-id` must not be all zeroes
+invalid traceparent at byte 3: `trace-id` must not be all zeroes
+  00-00000000000000000000000000000000-00f0...
+     ^
+
+## all-zero parent-id
+invalid traceparent at byte 36: `parent-id` must not be all zeroes
+invalid traceparent at byte 36: `parent-id` must not be all zeroes
+  ...4da6a3ce929d0e0e4736-0000000000000000-01
+                          ^
+
+## wrong separator
+invalid traceparent at byte 35: expected '-' after `trace-id`, found '_'
+invalid traceparent at byte 35: expected '-' after `trace-id`, found '_'
+  ...4da6a3ce929d0e0e4736_00f067aa0ba902b7-01
+                         ^
+
+## newline injection
+invalid traceparent at byte 52: expected '-' after `parent-id`, found '\n'
+invalid traceparent at byte 52: expected '-' after `parent-id`, found '\n'
+  ...0e0e4736-00f067aa0ba902b7\nX-Injected: 1
+                              ^
+
+## terminal escape
+invalid traceparent at byte 0: `version` has '\u{1b}', expected a lowercase hex digit
+invalid traceparent at byte 0: `version` has '\u{1b}', expected a lowercase hex digit
+  \u{1b}[2J00-4bf92f3577b34da6a3ce929d0e0e...
+  ^
+
+## non-ASCII
+invalid traceparent at byte 33: `trace-id` has '€', expected a lowercase hex digit
+invalid traceparent at byte 33: `trace-id` has '€', expected a lowercase hex digit
+  ...a6a3ce929d0e0e47\u{20ac}6-00f067aa0ba902...
+                     ^
+
+## NUL byte
+invalid traceparent at byte 19: `trace-id` has '\0', expected a lowercase hex digit
+invalid traceparent at byte 19: `trace-id` has '\0', expected a lowercase hex digit
+  ...4bf92f3577b34da6\u{0}a3ce929d0e0e4736-00...
+                     ^

@@ -1,0 +1,27 @@
+[package]
+name = "trace-context-fine"
+version = "0.1.0"
+authors = ["Vegard Sandengen <vegardsandengen@proton.me>"]
+categories = ["web-programming", "network-programming", "development-tools::debugging"]
+description = "W3C Trace Context: traceparent and tracestate values for HTTP, gRPC and messaging, with precise parse errors"
+documentation = "https://docs.rs/trace-context-fine"
+edition = "2024"
+keywords = ["w3c", "trace-context", "traceparent", "tracestate", "tracing"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/veeg/trace-context-fine"
+rust-version = "1.88"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["rand"]
+rand = ["dep:rand"]
+
+[dependencies]
+rand = { version = "0.10", optional = true }
+
+[dev-dependencies]
+insta = "1"

@@ -1,0 +1,6 @@
+[[package]]
+name = "trace-context-fine"
+# `release` also tags the commit and creates a GitHub Release with the changelog entry as its body.
+git_release_enable = true
+git_tag_name = "v{{ version }}"
+git_release_name = "v{{ version }}"
